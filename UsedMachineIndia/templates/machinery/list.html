@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  {% if active_category %}{{ active_category.name }} | {% endif %}Browse Machinery | UsedMachineIndia
+{% endblock %}
+
+{% block content %}
+<section class="umi-page-header">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <span class="umi-section-eyebrow text-warning">Verified Industrial Inventory</span>
+      <h1 class="fw-bold mb-1">
+        {% if active_category %}
+          {{ active_category.name }}
+        {% else %}
+          Browse Used Industrial Machinery
+        {% endif %}
+      </h1>
+      <p class="mb-0 text-white-50">
+        {% if active_category and active_category.description %}
+          {{ active_category.description }}
+        {% else %}
+          Search and filter approved pre-owned industrial machines from verified sellers across India.
+        {% endif %}
+      </p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{% url 'machinery_categories' %}" class="btn btn-outline-light">
+        <i class="bi bi-grid me-1"></i>All Categories
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-4 py-lg-5">
+  <div class="container">
+    <!-- Mobile Filter Toggle -->
+    <div class="d-lg-none mb-3">
+      <button
+        class="btn btn-umi-navy w-100 d-flex justify-content-between align-items-center"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#machineryFilterCollapse"
+        aria-expanded="false"
+        aria-controls="machineryFilterCollapse"
+      >
+        <span><i class="bi bi-funnel me-2"></i>Search &amp; Filters</span>
+        <i class="bi bi-chevron-down"></i>
+      </button>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left Filter Sidebar -->
+      <div class="col-lg-3">
+        <div class="collapse d-lg-block" id="machineryFilterCollapse">
+          <div class="bg-white border rounded-4 p-4 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-sliders me-2 text-warning"></i>Filters</h5>
+              {% if has_active_filters %}
+                <a href="{% url 'machinery_list' %}" class="small text-decoration-none fw-semibold">
+                  Clear All
+                </a>
+              {% endif %}
+            </div>
+
+            <form method="get" action="{% url 'machinery_list' %}">
+              <div class="mb-3">
+                <label for="filterQ" class="form-label small fw-semibold">Search Machinery</label>
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  id="filterQ"
+                  name="q"
+                  value="{{ filter_values.q }}"
+                  placeholder="Title, brand, model, city..."
+                >
+              </div>
+
+              <div class="mb-3">
+                <label for="filterCategory" class="form-label small fw-semibold">Category</label>
+                <select class="form-select form-select-sm" id="filterCategory" name="category">
+                  <option value="">All Categories</option>
+                  {% for cat in categories %}
+                    <option value="{{ cat.slug }}" {% if filter_values.category == cat.slug %}selected{% endif %}>
+                      {{ cat.name }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="filterCity" class="form-label small fw-semibold">City</label>
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  id="filterCity"
+                  name="city"
+                  value="{{ filter_values.city }}"
+                  placeholder="e.g. Ahmedabad"
+                >
+              </div>
+
+              <div class="mb-3">
+                <label for="filterState" class="form-label small fw-semibold">State</label>
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  id="filterState"
+                  name="state"
+                  value="{{ filter_values.state }}"
+                  placeholder="e.g. Gujarat"
+                >
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label for="filterMinPrice" class="form-label small fw-semibold">Min Price (&#8377;)</label>
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    id="filterMinPrice"
+                    name="min_price"
+                    min="0"
+                    step="any"
+                    value="{{ filter_values.min_price }}"
+                    placeholder="0"
+                  >
+                </div>
+                <div class="col-6">
+                  <label for="filterMaxPrice" class="form-label small fw-semibold">Max Price (&#8377;)</label>
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    id="filterMaxPrice"
+                    name="max_price"
+                    min="0"
+                    step="any"
+                    value="{{ filter_values.max_price }}"
+                    placeholder="Any"
+                  >
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="filterCondition" class="form-label small fw-semibold">Condition</label>
+                <select class="form-select form-select-sm" id="filterCondition" name="condition">
+                  <option value="">All Conditions</option>
+                  {% for key, label in condition_choices %}
+                    <option value="{{ key }}" {% if filter_values.condition == key %}selected{% endif %}>
+                      {{ label }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label for="filterSort" class="form-label small fw-semibold">Sort By</label>
+                <select class="form-select form-select-sm" id="filterSort" name="sort">
+                  <option value="latest" {% if filter_values.sort == 'latest' %}selected{% endif %}>Latest</option>
+                  <option value="oldest" {% if filter_values.sort == 'oldest' %}selected{% endif %}>Oldest</option>
+                  <option value="price_low" {% if filter_values.sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                  <option value="price_high" {% if filter_values.sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-umi-amber btn-sm fw-semibold">
+                  <i class="bi bi-check2-circle me-1"></i>Apply Filters
+                </button>
+                <a href="{% url 'machinery_list' %}" class="btn btn-outline-secondary btn-sm">
+                  Clear All Filters
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Listings Area -->
+      <div class="col-lg-9">
+        {% if filter_errors %}
+          <div class="alert alert-warning shadow-sm mb-3" role="alert">
+            {% for err in filter_errors %}
+              <div><i class="bi bi-exclamation-triangle-fill me-2"></i>{{ err }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Results Info Bar -->
+        <div class="bg-white border rounded-4 p-3 mb-4 shadow-sm d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+          <div>
+            <span class="fw-bold text-dark">{{ total_results }}</span>
+            <span class="text-muted small">
+              matching machine{{ total_results|pluralize }}
+              {% if page_obj.paginator.num_pages > 1 %}
+                &bull; Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+              {% endif %}
+            </span>
+          </div>
+
+          {% if active_filters %}
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              {% for label, value in active_filters %}
+                <span class="badge bg-light text-dark border">
+                  {{ label }}: {{ value }}
+                </span>
+              {% endfor %}
+              <a href="{% url 'machinery_list' %}" class="btn btn-outline-danger btn-sm py-0 px-2">
+                Clear Filters
+              </a>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if machines %}
+          <div class="row g-4">
+            {% for machine in machines %}
+              <div class="col-md-6 col-xl-4">
+                <article class="umi-product-card">
+                  <a href="{% url 'machinery_detail' machine.slug %}" class="umi-product-image">
+                    {% if machine.primary_image %}
+                      <img
+                        src="{{ machine.primary_image.image.url }}"
+                        alt="{{ machine.primary_image.alt_text|default:machine.title }}"
+                        loading="lazy"
+                      >
+                    {% else %}
+                      <img
+                        src="{% static 'images/cnc-machine.png' %}"
+                        alt="{{ machine.title }}"
+                        loading="lazy"
+                      >
+                    {% endif %}
+                    <span class="umi-product-status">
+                      <i class="bi bi-check-circle-fill"></i> {{ machine.get_condition_display }}
+                    </span>
+                  </a>
+
+                  <div class="umi-product-content">
+                    <div class="umi-product-category">{{ machine.category.name }}</div>
+                    <h3>
+                      <a href="{% url 'machinery_detail' machine.slug %}">{{ machine.title }}</a>
+                    </h3>
+                    <div class="umi-product-meta">
+                      <span><i class="bi bi-tag"></i>{{ machine.brand }}{% if machine.model_number %} &bull; {{ machine.model_number }}{% endif %}</span>
+                      <span><i class="bi bi-calendar3"></i>{{ machine.manufacturing_year }}</span>
+                    </div>
+                    <div class="umi-product-location">
+                      <i class="bi bi-geo-alt"></i>{{ machine.city }}, {{ machine.state }}
+                    </div>
+
+                    <div class="umi-product-bottom">
+                      <div>
+                        <small>
+                          Asking price
+                          {% if machine.negotiable %}
+                            <span class="badge bg-success-subtle text-success ms-1">Negotiable</span>
+                          {% endif %}
+                        </small>
+                        <strong>&#8377;{{ machine.price|floatformat:0 }}</strong>
+                      </div>
+                      <a href="{% url 'machinery_detail' machine.slug %}" aria-label="View {{ machine.title }}">
+                        <i class="bi bi-arrow-up-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Pagination -->
+          {% if page_obj.paginator.num_pages > 1 %}
+            <nav aria-label="Machinery pagination" class="mt-4">
+              <ul class="pagination justify-content-center flex-wrap">
+                <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+                  {% if page_obj.has_previous %}
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if preserved_query %}&{{ preserved_query }}{% endif %}">
+                      Previous
+                    </a>
+                  {% else %}
+                    <span class="page-link">Previous</span>
+                  {% endif %}
+                </li>
+
+                {% for num in page_obj.paginator.page_range %}
+                  <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}{% if preserved_query %}&{{ preserved_query }}{% endif %}">
+                      {{ num }}
+                    </a>
+                  </li>
+                {% endfor %}
+
+                <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+                  {% if page_obj.has_next %}
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if preserved_query %}&{{ preserved_query }}{% endif %}">
+                      Next
+                    </a>
+                  {% else %}
+                    <span class="page-link">Next</span>
+                  {% endif %}
+                </li>
+              </ul>
+            </nav>
+          {% endif %}
+        {% else %}
+          <div class="bg-white border rounded-4 p-5 text-center shadow-sm">
+            <i class="bi bi-gear-wide-connected fs-1 text-muted d-block mb-3"></i>
+            {% if has_active_filters %}
+              <h4 class="fw-bold text-secondary mb-2">No Matching Machinery Found</h4>
+              <p class="text-muted mx-auto mb-4" style="max-width: 520px;">
+                No approved machinery listings match your current search or filter criteria. Try adjusting or clearing your filters.
+              </p>
+              <a href="{% url 'machinery_list' %}" class="btn btn-umi-amber px-4">Clear All Filters</a>
+            {% else %}
+              <h4 class="fw-bold text-secondary mb-2">No Approved Machinery Available</h4>
+              <p class="text-muted mx-auto mb-4" style="max-width: 520px;">
+                No approved machinery listings are live yet. Sellers can submit listings from their Seller Dashboard for admin review.
+              </p>
+              <a href="{% url 'machinery_categories' %}" class="btn btn-outline-secondary px-4">Browse Categories</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

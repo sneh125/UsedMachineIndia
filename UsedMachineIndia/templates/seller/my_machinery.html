@@ -1,0 +1,129 @@
+{% extends 'seller/base_seller.html' %}
+{% load static %}
+
+{% block title %}My Machinery | UsedMachineIndia{% endblock %}
+
+{% block seller_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Inventory</span>
+      <h2 class="umi-section-title mb-1">My Machinery</h2>
+      <p class="text-muted small mb-0">Manage your listed industrial machinery and track approval status.</p>
+    </div>
+    <a href="{% url 'seller_add_machinery' %}" class="btn btn-umi-amber btn-sm px-3 align-self-start align-self-sm-center">
+      <i class="bi bi-plus-circle me-1"></i>Add Machinery
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Image</th>
+          <th scope="col">Title</th>
+          <th scope="col">Category</th>
+          <th scope="col">Price</th>
+          <th scope="col">City</th>
+          <th scope="col">Status</th>
+          <th scope="col">Created Date</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for machine in listings %}
+          <tr>
+            <td>
+              {% if machine.primary_image %}
+                <img
+                  src="{{ machine.primary_image.image.url }}"
+                  alt="{{ machine.title }}"
+                  class="rounded-2 border object-fit-cover"
+                  style="width: 56px; height: 44px;"
+                >
+              {% else %}
+                <img
+                  src="{% static 'images/cnc-machine.png' %}"
+                  alt="{{ machine.title }}"
+                  class="rounded-2 border object-fit-cover"
+                  style="width: 56px; height: 44px;"
+                >
+              {% endif %}
+            </td>
+            <td class="fw-semibold">{{ machine.title }}</td>
+            <td>{{ machine.category.name }}</td>
+            <td>&#8377; {{ machine.price|floatformat:0 }}</td>
+            <td>{{ machine.city }}</td>
+            <td>
+              {% if machine.status == 'approved' %}
+                <span class="badge bg-success">Approved</span>
+              {% elif machine.status == 'rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+              {% elif machine.status == 'sold' %}
+                <span class="badge bg-info text-dark">Sold</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </td>
+            <td>{{ machine.created_at|date:"d M Y" }}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm" role="group">
+                <a href="{% url 'machinery_detail' machine.slug %}" class="btn btn-outline-primary" title="View Details">
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a href="{% url 'seller_edit_machinery' machine.slug %}" class="btn btn-outline-secondary" title="Edit">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  title="Delete"
+                  data-bs-toggle="modal"
+                  data-bs-target="#deleteModal{{ machine.pk }}"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+
+              <!-- Delete Confirmation Modal -->
+              <div class="modal fade text-start" id="deleteModal{{ machine.pk }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content border-0 shadow">
+                    <div class="modal-header bg-danger text-white">
+                      <h5 class="modal-title">Confirm Deletion</h5>
+                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      Are you sure you want to permanently delete <strong>{{ machine.title }}</strong>?
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                      <form method="post" action="{% url 'seller_delete_machinery' machine.slug %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Yes, Delete</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="8" class="text-center py-5 bg-light">
+              <i class="bi bi-tools fs-1 text-muted d-block mb-2"></i>
+              <h6 class="fw-bold text-secondary mb-1">No Machinery Listed Yet</h6>
+              <p class="small text-muted mb-3">
+                You have not added any machinery listings yet. Click below to list your first machine.
+              </p>
+              <a href="{% url 'seller_add_machinery' %}" class="btn btn-umi-amber btn-sm px-3">
+                <i class="bi bi-plus-circle me-1"></i>Add Machinery
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

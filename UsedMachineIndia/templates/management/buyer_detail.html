@@ -1,0 +1,62 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Buyer Details | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <span class="umi-section-eyebrow">Buyer Profile</span>
+      <h2 class="umi-section-title mb-0">{{ buyer_obj.get_full_name|default:buyer_obj.username }}</h2>
+    </div>
+    <a href="{% url 'management_buyers' %}" class="btn btn-outline-secondary btn-sm">Back to Buyers</a>
+  </div>
+
+  <ul class="list-unstyled small d-grid gap-2 mb-3">
+    <li><strong>Username:</strong> {{ buyer_obj.username }}</li>
+    <li><strong>Email:</strong> {{ buyer_obj.email }}</li>
+    <li><strong>Phone:</strong> {{ buyer_obj.phone_number|default:'—' }}</li>
+    <li><strong>Registered:</strong> {{ buyer_obj.date_joined|date:"d M Y, h:i A" }}</li>
+    <li><strong>Status:</strong>
+      {% if buyer_obj.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}
+    </li>
+  </ul>
+
+  <form method="post" action="{% url 'management_buyer_toggle_status' buyer_obj.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm {% if buyer_obj.is_active %}btn-danger{% else %}btn-success{% endif %}">
+      {% if buyer_obj.is_active %}Deactivate Buyer Account{% else %}Activate Buyer Account{% endif %}
+    </button>
+  </form>
+</div>
+
+<div class="bg-white border rounded-4 p-4 shadow-sm">
+  <h5 class="fw-bold mb-3">Recent Enquiries</h5>
+  {% if enquiries %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Subject</th>
+            <th>Machinery</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for enq in enquiries %}
+            <tr>
+              <td><a href="{% url 'management_enquiry_detail' enq.pk %}">{{ enq.subject }}</a></td>
+              <td>{{ enq.machinery.title }}</td>
+              <td>{{ enq.get_status_display }}</td>
+              <td>{{ enq.created_at|date:"d M Y" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted small mb-0">No enquiries sent by this buyer.</p>
+  {% endif %}
+</div>
+{% endblock %}

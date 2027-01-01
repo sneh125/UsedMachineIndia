@@ -1,0 +1,56 @@
+{% extends 'buyer/base_buyer.html' %}
+
+{% block title %}My Enquiries | UsedMachineIndia{% endblock %}
+
+{% block buyer_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Enquiry History</span>
+      <h2 class="umi-section-title mb-1">My Enquiries</h2>
+      <p class="text-muted small mb-0">Track all enquiries you have sent to industrial machinery sellers.</p>
+    </div>
+    <a href="{% url 'machinery_list' %}" class="btn btn-umi-amber btn-sm px-3 align-self-start align-self-sm-center">
+      <i class="bi bi-search me-1"></i>Browse Machinery
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Machinery Name</th>
+          <th scope="col">Enquiry Message</th>
+          <th scope="col">Seller</th>
+          <th scope="col">Enquiry Date</th>
+          <th scope="col">Enquiry Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for enquiry in enquiries %}
+          <tr>
+            <td class="fw-semibold">{{ enquiry.machinery_name }}</td>
+            <td>{{ enquiry.message }}</td>
+            <td>{{ enquiry.seller_name }}</td>
+            <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+            <td><span class="badge bg-secondary">{{ enquiry.status }}</span></td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center py-5 bg-light">
+              <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+              <h6 class="fw-bold text-secondary mb-1">No Enquiries Found</h6>
+              <p class="small text-muted mb-3">
+                You have not sent any machinery enquiries yet.
+              </p>
+              <a href="{% url 'machinery_list' %}" class="btn btn-umi-navy btn-sm px-3">
+                Browse Available Machinery
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+<div class="umi-sidebar-card shadow-sm">
+  <div class="umi-sidebar-header d-flex justify-content-between align-items-center">
+    <div>
+      <div class="small text-warning fw-semibold text-uppercase">Admin Panel</div>
+      <div class="fw-bold">{{ user.username }}</div>
+    </div>
+    <button
+      class="btn btn-sm btn-outline-light d-lg-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#adminSidebarMenu"
+      aria-expanded="true"
+      aria-controls="adminSidebarMenu"
+      aria-label="Toggle admin menu"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+
+  <div class="collapse d-lg-block show" id="adminSidebarMenu">
+    <nav class="umi-sidebar-nav" aria-label="Admin navigation">
+      <a
+        href="{% url 'management_dashboard' %}"
+        class="umi-sidebar-link {% if request.resolver_match.url_name == 'management_dashboard' %}active{% endif %}"
+      >
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a
+        href="{% url 'management_buyers' %}"
+        class="umi-sidebar-link {% if 'buyer' in request.resolver_match.url_name %}active{% endif %}"
+      >
+        <i class="bi bi-people"></i>
+        <span>Buyers</span>
+      </a>
+
+      <a
+        href="{% url 'management_sellers' %}"
+        class="umi-sidebar-link {% if 'seller' in request.resolver_match.url_name %}active{% endif %}"
+      >
+        <i class="bi bi-building"></i>
+        <span>Sellers</span>
+      </a>
+
+      <a
+        href="{% url 'management_machinery_list' %}"
+        class="umi-sidebar-link {% if 'machinery' in request.resolver_match.url_name %}active{% endif %}"
+      >
+        <i class="bi bi-gear-wide-connected"></i>
+        <span>Machinery</span>
+      </a>
+
+      <a
+        href="{% url 'management_categories' %}"
+        class="umi-sidebar-link {% if 'category' in request.resolver_match.url_name or 'categories' in request.resolver_match.url_name %}active{% endif %}"
+      >
+        <i class="bi bi-tags"></i>
+        <span>Categories</span>
+      </a>
+
+      <a
+        href="{% url 'management_enquiries' %}"
+        class="umi-sidebar-link {% if 'enquir' in request.resolver_match.url_name %}active{% endif %}"
+      >
+        <i class="bi bi-chat-left-text"></i>
+        <span>Enquiries</span>
+      </a>
+
+      <hr class="my-2">
+
+      <a href="{% url 'home' %}" class="umi-sidebar-link">
+        <i class="bi bi-globe"></i>
+        <span>Website</span>
+      </a>
+
+      <form method="post" action="{% url 'logout' %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="umi-sidebar-link text-danger">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+        </button>
+      </form>
+    </nav>
+  </div>
+</div>

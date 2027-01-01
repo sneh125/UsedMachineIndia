@@ -1,0 +1,60 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Enquiry Details | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Enquiry #{{ enquiry.pk }}</span>
+      <h2 class="umi-section-title mb-1">{{ enquiry.subject }}</h2>
+      <p class="text-muted small mb-0">
+        Created {{ enquiry.created_at|date:"d M Y, h:i A" }} &bull;
+        Updated {{ enquiry.updated_at|date:"d M Y, h:i A" }}
+      </p>
+    </div>
+    <a href="{% url 'management_enquiries' %}" class="btn btn-outline-secondary btn-sm">Back to Enquiries</a>
+  </div>
+
+  <div class="row g-3 mb-4 small">
+    <div class="col-md-4">
+      <div class="border rounded-3 p-3 bg-light h-100">
+        <h6 class="fw-bold mb-2">Buyer</h6>
+        <div><strong>Username:</strong> {{ enquiry.buyer.username }}</div>
+        <div><strong>Email:</strong> {{ enquiry.buyer.email }}</div>
+        <div><strong>Phone:</strong> {{ enquiry.phone }}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="border rounded-3 p-3 bg-light h-100">
+        <h6 class="fw-bold mb-2">Seller</h6>
+        <div><strong>Username:</strong> {{ enquiry.seller.username }}</div>
+        <div><strong>Business:</strong> {% if enquiry.seller.seller_profile %}{{ enquiry.seller.seller_profile.business_name }}{% else %}—{% endif %}</div>
+        <div><strong>Email:</strong> {{ enquiry.seller.email }}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="border rounded-3 p-3 bg-light h-100">
+        <h6 class="fw-bold mb-2">Machinery &amp; Status</h6>
+        <div><strong>Title:</strong> {{ enquiry.machinery.title }}</div>
+        <div><strong>Category:</strong> {{ enquiry.machinery.category.name }}</div>
+        <div><strong>Status:</strong> {{ enquiry.get_status_display }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <h6 class="fw-bold mb-2">Buyer Message</h6>
+    <div class="border rounded-3 p-3 bg-light small" style="white-space: pre-line;">{{ enquiry.message }}</div>
+  </div>
+
+  <div>
+    <h6 class="fw-bold mb-2">Seller Response</h6>
+    {% if enquiry.seller_response %}
+      <div class="border border-success rounded-3 p-3 bg-success-subtle small" style="white-space: pre-line;">{{ enquiry.seller_response }}</div>
+    {% else %}
+      <div class="border rounded-3 p-3 bg-light text-muted small">No response recorded yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

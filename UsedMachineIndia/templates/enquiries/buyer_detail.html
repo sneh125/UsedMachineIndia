@@ -1,0 +1,78 @@
+{% extends 'buyer/base_buyer.html' %}
+
+{% block title %}Enquiry Details | UsedMachineIndia{% endblock %}
+
+{% block buyer_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Enquiry #{{ enquiry.pk }}</span>
+      <h2 class="umi-section-title mb-1">{{ enquiry.subject }}</h2>
+      <p class="text-muted small mb-0">
+        Submitted on {{ enquiry.created_at|date:"d M Y, h:i A" }} &bull;
+        Last updated {{ enquiry.updated_at|date:"d M Y, h:i A" }}
+      </p>
+    </div>
+    <div>
+      {% if enquiry.status == 'responded' %}
+        <span class="badge bg-success px-3 py-2">Responded</span>
+      {% elif enquiry.status == 'closed' %}
+        <span class="badge bg-secondary px-3 py-2">Closed</span>
+      {% else %}
+        <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="border rounded-3 p-3 bg-light h-100">
+        <h6 class="fw-bold mb-2">Machinery Information</h6>
+        <ul class="list-unstyled small d-grid gap-1 mb-0">
+          <li><strong>Title:</strong> {{ enquiry.machinery.title }}</li>
+          <li><strong>Category:</strong> {{ enquiry.machinery.category.name }}</li>
+          <li><strong>Brand:</strong> {{ enquiry.machinery.brand }}</li>
+          <li><strong>Price:</strong> &#8377; {{ enquiry.machinery.price|floatformat:0 }}</li>
+          <li><strong>Location:</strong> {{ enquiry.machinery.city }}, {{ enquiry.machinery.state }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="border rounded-3 p-3 bg-light h-100">
+        <h6 class="fw-bold mb-2">Seller Information</h6>
+        <ul class="list-unstyled small d-grid gap-1 mb-0">
+          <li><strong>Business:</strong> {{ seller_profile.business_name|default:enquiry.seller.username }}</li>
+          {% if seller_profile and seller_profile.city %}
+            <li><strong>City / State:</strong> {{ seller_profile.city }}, {{ seller_profile.state }}</li>
+          {% endif %}
+          <li><strong>Your Contact Phone:</strong> {{ enquiry.phone }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <h6 class="fw-bold mb-2">Your Original Message</h6>
+    <div class="border rounded-3 p-3 bg-light small" style="white-space: pre-line;">{{ enquiry.message }}</div>
+  </div>
+
+  <div class="mb-4">
+    <h6 class="fw-bold mb-2">Seller Response</h6>
+    {% if enquiry.seller_response %}
+      <div class="border border-success rounded-3 p-3 bg-success-subtle small" style="white-space: pre-line;">{{ enquiry.seller_response }}</div>
+    {% else %}
+      <div class="border rounded-3 p-3 bg-light text-muted small">
+        No response from the seller yet.
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'buyer_enquiries' %}" class="btn btn-outline-secondary">Back to My Enquiries</a>
+    {% if enquiry.machinery.status == 'approved' %}
+      <a href="{% url 'machinery_detail' enquiry.machinery.slug %}" class="btn btn-umi-navy">View Machinery</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

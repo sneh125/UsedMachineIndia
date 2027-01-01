@@ -1,0 +1,90 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Seller Management | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 shadow-sm">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">User Management</span>
+      <h2 class="umi-section-title mb-0">Sellers</h2>
+    </div>
+    <form method="get" class="d-flex gap-2">
+      <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search name, business, email...">
+      <button type="submit" class="btn btn-umi-navy btn-sm">Search</button>
+      {% if q %}
+        <a href="{% url 'management_sellers' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Seller Name</th>
+          <th>Business Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>City</th>
+          <th>Registration Date</th>
+          <th>Account Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sellers %}
+          <tr>
+            <td class="fw-semibold">{{ s.get_full_name|default:s.username }}</td>
+            <td>{% if s.seller_profile %}{{ s.seller_profile.business_name }}{% else %}—{% endif %}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.phone_number|default:'—' }}</td>
+            <td>{% if s.seller_profile %}{{ s.seller_profile.city }}{% else %}—{% endif %}</td>
+            <td>{{ s.date_joined|date:"d M Y" }}</td>
+            <td>
+              {% if s.is_active %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-danger">Inactive</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                <a href="{% url 'management_seller_detail' s.pk %}" class="btn btn-outline-primary btn-sm">View</a>
+                <form method="post" action="{% url 'management_seller_toggle_status' s.pk %}" class="m-0">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm {% if s.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+                    {% if s.is_active %}Deactivate{% else %}Activate{% endif %}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="8" class="text-center py-4 text-muted">No sellers found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if preserved_query %}&{{ preserved_query }}{% endif %}">Previous</a></li>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+          <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+            <a class="page-link" href="?page={{ num }}{% if preserved_query %}&{{ preserved_query }}{% endif %}">{{ num }}</a>
+          </li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if preserved_query %}&{{ preserved_query }}{% endif %}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

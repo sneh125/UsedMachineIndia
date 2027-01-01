@@ -1,0 +1,167 @@
+{% extends 'seller/base_seller.html' %}
+
+{% block title %}Add Machinery | UsedMachineIndia{% endblock %}
+
+{% block seller_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">New Listing</span>
+      <h2 class="umi-section-title mb-1">Add Industrial Machinery</h2>
+      <p class="text-muted small mb-0">
+        Submit your machinery details for admin verification. Approved listings go live on the marketplace.
+      </p>
+    </div>
+    <a href="{% url 'seller_machinery' %}" class="btn btn-outline-secondary btn-sm align-self-start align-self-sm-center">
+      Back to My Machinery
+    </a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger small">
+        {% for error in form.non_field_errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if image_errors %}
+      <div class="alert alert-danger small">
+        {% for error in image_errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold">Machinery Title <span class="text-danger">*</span></label>
+        {{ form.title }}
+        {% for error in form.title.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label for="{{ form.category.id_for_label }}" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+        {{ form.category }}
+        {% for error in form.category.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label for="{{ form.brand.id_for_label }}" class="form-label fw-semibold">Brand <span class="text-danger">*</span></label>
+        {{ form.brand }}
+        {% for error in form.brand.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label for="{{ form.model_number.id_for_label }}" class="form-label fw-semibold">Model Number</label>
+        {{ form.model_number }}
+        {% for error in form.model_number.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label for="{{ form.manufacturing_year.id_for_label }}" class="form-label fw-semibold">Manufacturing Year <span class="text-danger">*</span></label>
+        {{ form.manufacturing_year }}
+        {% for error in form.manufacturing_year.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label for="{{ form.condition.id_for_label }}" class="form-label fw-semibold">Condition <span class="text-danger">*</span></label>
+        {{ form.condition }}
+        {% for error in form.condition.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label for="{{ form.price.id_for_label }}" class="form-label fw-semibold">Price (&#8377;) <span class="text-danger">*</span></label>
+        {{ form.price }}
+        {% for error in form.price.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check mb-2">
+          {{ form.negotiable }}
+          <label class="form-check-label fw-semibold" for="{{ form.negotiable.id_for_label }}">
+            Price is Negotiable
+          </label>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label for="{{ form.location.id_for_label }}" class="form-label fw-semibold">Machine Location / Address <span class="text-danger">*</span></label>
+        {{ form.location }}
+        {% for error in form.location.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ form.city.id_for_label }}" class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+        {{ form.city }}
+        {% for error in form.city.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ form.state.id_for_label }}" class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+        {{ form.state }}
+        {% for error in form.state.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+        {{ form.description }}
+        {% for error in form.description.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ form.specifications.id_for_label }}" class="form-label fw-semibold">Technical Specifications</label>
+        {{ form.specifications }}
+        {% for error in form.specifications.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="id_images" class="form-label fw-semibold">Machinery Images (Multiple allowed)</label>
+        <input
+          type="file"
+          class="form-control"
+          id="id_images"
+          name="images"
+          multiple
+          accept=".jpg,.jpeg,.png,.webp"
+        >
+        <div class="form-text small">Upload up to 10 images (JPG, JPEG, PNG, WEBP; max 5 MB each).</div>
+      </div>
+
+      <div class="col-12 pt-2 d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-umi-amber px-4">
+          <i class="bi bi-plus-circle me-2"></i>Submit Listing
+        </button>
+        <a href="{% url 'seller_machinery' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

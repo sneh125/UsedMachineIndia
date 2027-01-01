@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Denied | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="umi-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm text-center">
+          <div class="umi-icon-box mx-auto mb-3 bg-danger bg-opacity-10 text-danger">
+            <i class="bi bi-shield-exclamation"></i>
+          </div>
+          <h2 class="umi-section-title mb-2">Access Denied (403)</h2>
+          <p class="text-muted mb-4">
+            You do not have permission to view this page with your current account role.
+          </p>
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            {% if user.is_authenticated %}
+              {% if user.is_staff or user.is_superuser %}
+                <a href="{% url 'management_dashboard' %}" class="btn btn-umi-navy">Go to Management Dashboard</a>
+              {% elif user.role == 'seller' %}
+                <a href="{% url 'seller_dashboard' %}" class="btn btn-umi-navy">Go to Seller Dashboard</a>
+              {% elif user.role == 'buyer' %}
+                <a href="{% url 'buyer_dashboard' %}" class="btn btn-umi-navy">Go to Buyer Dashboard</a>
+              {% endif %}
+            {% endif %}
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-4 py-lg-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'buyer/includes/sidebar.html' %}
+      </div>
+      <div class="col-lg-9">
+        {% block buyer_content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Seller Details | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <span class="umi-section-eyebrow">Seller Profile</span>
+      <h2 class="umi-section-title mb-0">
+        {% if seller_profile %}{{ seller_profile.business_name }}{% else %}{{ seller_obj.username }}{% endif %}
+      </h2>
+    </div>
+    <a href="{% url 'management_sellers' %}" class="btn btn-outline-secondary btn-sm">Back to Sellers</a>
+  </div>
+
+  <div class="row g-3 mb-3 small">
+    <div class="col-md-6">
+      <ul class="list-unstyled d-grid gap-1 mb-0">
+        <li><strong>Contact Person:</strong> {{ seller_obj.get_full_name|default:seller_obj.username }}</li>
+        <li><strong>Username:</strong> {{ seller_obj.username }}</li>
+        <li><strong>Email:</strong> {{ seller_obj.email }}</li>
+        <li><strong>Phone:</strong> {{ seller_obj.phone_number|default:'—' }}</li>
+        <li><strong>Status:</strong>
+          {% if seller_obj.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}
+        </li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <ul class="list-unstyled d-grid gap-1 mb-0">
+        <li><strong>City / State:</strong> {% if seller_profile %}{{ seller_profile.city }}, {{ seller_profile.state }}{% else %}—{% endif %}</li>
+        <li><strong>GST Number:</strong> {% if seller_profile and seller_profile.gst_number %}{{ seller_profile.gst_number }}{% else %}—{% endif %}</li>
+        <li><strong>Address:</strong> {% if seller_profile %}{{ seller_profile.business_address }}{% else %}—{% endif %}</li>
+        <li><strong>Listings:</strong> {{ machinery_count }} &bull; <strong>Enquiries:</strong> {{ enquiry_count }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <form method="post" action="{% url 'management_seller_toggle_status' seller_obj.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm {% if seller_obj.is_active %}btn-danger{% else %}btn-success{% endif %}">
+      {% if seller_obj.is_active %}Deactivate Seller Account{% else %}Activate Seller Account{% endif %}
+    </button>
+  </form>
+</div>
+
+<div class="bg-white border rounded-4 p-4 shadow-sm">
+  <h5 class="fw-bold mb-3">Seller Machinery</h5>
+  {% if recent_machinery %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in recent_machinery %}
+            <tr>
+              <td><a href="{% url 'management_machinery_detail' m.pk %}">{{ m.title }}</a></td>
+              <td>{{ m.category.name }}</td>
+              <td>&#8377; {{ m.price|floatformat:0 }}</td>
+              <td>{{ m.get_status_display }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted small mb-0">No machinery listed by this seller yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

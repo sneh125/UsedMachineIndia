@@ -1,0 +1,142 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UsedMachineIndia | Premium Industrial Machinery Marketplace{% endblock %}
+
+{% block content %}
+<section class="umi-premium-hero">
+  <div class="umi-hero-overlay"></div>
+  <div class="container umi-hero-inner">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <div class="umi-eyebrow"><span class="umi-eyebrow-dot"></span> INDIA'S INDUSTRIAL MARKETPLACE</div>
+        <h1>Find the right machine.<br><span>Power your business.</span></h1>
+        <p class="umi-hero-copy">Discover quality pre-owned industrial machinery from businesses and dealers across India.</p>
+        <form method="get" action="{% url 'machinery_list' %}" class="umi-search-panel">
+          <label class="visually-hidden" for="homeMachineSearch">Search machinery</label>
+          <i class="bi bi-search"></i>
+          <input id="homeMachineSearch" type="search" name="q" placeholder="What machine are you looking for?" autocomplete="off">
+          <button type="submit">Search Machinery <i class="bi bi-arrow-up-right"></i></button>
+        </form>
+        <div class="umi-popular-searches">
+          <span>Popular searches</span>
+          <a href="{% url 'machinery_list' %}?q=CNC">CNC Machine</a>
+          <a href="{% url 'machinery_list' %}?q=Generator">Generator</a>
+          <a href="{% url 'machinery_list' %}?q=Forklift">Forklift</a>
+          <a href="{% url 'machinery_list' %}?q=Compressor">Compressor</a>
+        </div>
+        <div class="umi-hero-actions">
+          <a class="umi-btn-primary" href="{% url 'machinery_list' %}">Explore Machinery <i class="bi bi-arrow-right"></i></a>
+          <a class="umi-btn-ghost" href="{% url 'seller_info' %}"><i class="bi bi-plus-circle"></i> Sell Your Machinery</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="umi-hero-visual">
+          <div class="umi-visual-glow"></div>
+          <img src="{% static 'images/hero-factory.png' %}" alt="Industrial machinery and factory" class="umi-hero-machine">
+          <div class="umi-hero-floating-card">
+            <span class="umi-floating-icon"><i class="bi bi-patch-check-fill"></i></span>
+            <div><strong>Quality listings</strong><small>Reviewed before publishing</small></div>
+          </div>
+          <div class="umi-hero-side-note"><span>BUY</span><b>SMART.</b><span>SELL</span><b>BETTER.</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="umi-trust-row">
+      <div><i class="bi bi-shield-check"></i><span><b>Reviewed listings</b><small>Admin approval process</small></span></div>
+      <div><i class="bi bi-buildings"></i><span><b>Business focused</b><small>Built for B2B buyers</small></span></div>
+      <div><i class="bi bi-geo-alt"></i><span><b>Pan-India reach</b><small>Explore sellers nationwide</small></span></div>
+      <div><i class="bi bi-chat-square-dots"></i><span><b>Direct enquiries</b><small>Connect with sellers</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="umi-premium-section umi-category-section" id="categories">
+  <div class="container">
+    <div class="umi-section-heading">
+      <div><span class="umi-kicker">EXPLORE THE MARKETPLACE</span><h2>Browse by category</h2><p>Find equipment that matches your production needs.</p></div>
+      <a href="{% url 'machinery_categories' %}" class="umi-text-link">View all categories <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+    {% if active_categories %}
+      <div class="row g-3">
+        {% for cat in active_categories %}
+          <div class="col-6 col-md-4 col-lg-3">
+            <a class="umi-category-tile" href="{% url 'machinery_by_category' cat.slug %}">
+              <div class="umi-category-art">
+                {% if cat.image %}<img src="{{ cat.image.url }}" alt="{{ cat.name }}" loading="lazy">{% else %}<i class="bi bi-gear-wide-connected"></i>{% endif %}
+                <span class="umi-category-arrow"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+              <div class="umi-category-info"><h3>{{ cat.name }}</h3><span>{{ cat.approved_count }} listing{{ cat.approved_count|pluralize }}</span></div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="umi-empty-note">Machinery categories will appear here once they are added by the administrator.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="umi-premium-section umi-featured-section">
+  <div class="container">
+    <div class="umi-section-heading">
+      <div><span class="umi-kicker">HANDPICKED FOR YOU</span><h2>Featured machinery</h2><p>Explore recently approved equipment from our marketplace.</p></div>
+      <a href="{% url 'machinery_list' %}" class="umi-text-link">Browse all machinery <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+    {% if featured_machines %}
+      <div class="row g-4">
+        {% for machine in featured_machines %}
+          <div class="col-md-6 col-lg-4">
+            <article class="umi-product-card">
+              <a href="{% url 'machinery_detail' machine.slug %}" class="umi-product-image">
+                {% if machine.primary_image %}
+                  <img src="{{ machine.primary_image.image.url }}" alt="{{ machine.primary_image.alt_text|default:machine.title }}" loading="lazy">
+                {% else %}
+                  <div class="umi-no-product-image"><i class="bi bi-gear-wide-connected"></i><span>Machine image unavailable</span></div>
+                {% endif %}
+                <span class="umi-product-status"><i class="bi bi-check-circle-fill"></i> Approved listing</span>
+              </a>
+              <div class="umi-product-content">
+                <div class="umi-product-category">{{ machine.category.name }}</div>
+                <h3><a href="{% url 'machinery_detail' machine.slug %}">{{ machine.title }}</a></h3>
+                <div class="umi-product-meta"><span><i class="bi bi-tag"></i>{{ machine.brand }}</span><span><i class="bi bi-calendar3"></i>{{ machine.manufacturing_year }}</span></div>
+                <div class="umi-product-location"><i class="bi bi-geo-alt"></i>{{ machine.city }}, {{ machine.state }}</div>
+                <div class="umi-product-bottom">
+                  <div><small>Asking price</small><strong>₹{{ machine.price|floatformat:0 }}</strong></div>
+                  <a href="{% url 'machinery_detail' machine.slug %}" aria-label="View {{ machine.title }}"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="umi-empty-note">No approved machinery listings are available yet. Please check back soon.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="umi-marketplace-band">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7"><span class="umi-kicker umi-kicker-light">A BETTER WAY TO TRADE</span><h2>Make your next machinery deal<br><span>with more confidence.</span></h2><p>Browse approved listings, review machine details and connect directly with sellers through structured enquiries.</p></div>
+      <div class="col-lg-5"><div class="umi-band-points"><div><i class="bi bi-check2-circle"></i><span>Listings reviewed by the admin team</span></div><div><i class="bi bi-check2-circle"></i><span>Machine make, model and condition details</span></div><div><i class="bi bi-check2-circle"></i><span>Enquiry tracking through your dashboard</span></div><a href="{% url 'how_it_works' %}" class="umi-band-link">See how it works <i class="bi bi-arrow-right"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="umi-premium-section umi-how-section">
+  <div class="container">
+    <div class="umi-section-heading"><div><span class="umi-kicker">SIMPLE PROCESS</span><h2>From search to connection</h2><p>A straightforward way to discover and enquire about industrial equipment.</p></div><a href="{% url 'how_it_works' %}" class="umi-text-link">Learn more <i class="bi bi-arrow-up-right"></i></a></div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="umi-process-card"><span>01</span><i class="bi bi-search"></i><h3>Discover</h3><p>Search machinery by category, brand, keyword and location.</p></div></div>
+      <div class="col-md-4"><div class="umi-process-card"><span>02</span><i class="bi bi-chat-left-text"></i><h3>Connect</h3><p>Review listing information and send an enquiry to the seller.</p></div></div>
+      <div class="col-md-4"><div class="umi-process-card"><span>03</span><i class="bi bi-handshake"></i><h3>Move forward</h3><p>Discuss machine condition, inspection and purchase details directly.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="umi-seller-cta">
+  <div class="container"><div class="umi-seller-cta-inner"><div><span class="umi-kicker umi-kicker-light">FOR INDUSTRIAL SELLERS</span><h2>Have machinery to sell?</h2><p>Put your equipment in front of businesses actively looking for machinery.</p></div><a href="{% url 'seller_info' %}" class="umi-btn-primary">Start selling <i class="bi bi-arrow-up-right"></i></a></div></div>
+</section>
+{% endblock %}

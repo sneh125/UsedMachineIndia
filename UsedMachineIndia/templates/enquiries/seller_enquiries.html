@@ -1,0 +1,104 @@
+{% extends 'seller/base_seller.html' %}
+
+{% block title %}Received Enquiries | UsedMachineIndia{% endblock %}
+
+{% block seller_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Buyer Leads</span>
+      <h2 class="umi-section-title mb-1">Received Enquiries</h2>
+      <p class="text-muted small mb-0">Review and respond to enquiries sent by prospective buyers for your machinery.</p>
+    </div>
+    <a href="{% url 'seller_dashboard' %}" class="btn btn-outline-secondary btn-sm px-3 align-self-start align-self-sm-center">
+      Back to Dashboard
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Buyer Name</th>
+          <th scope="col">Contact</th>
+          <th scope="col">Machinery Name</th>
+          <th scope="col">Subject &amp; Message</th>
+          <th scope="col">Enquiry Date</th>
+          <th scope="col">Enquiry Status</th>
+          <th scope="col" class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for enquiry in enquiries %}
+          <tr>
+            <td class="fw-semibold">{{ enquiry.buyer.get_full_name|default:enquiry.buyer.username }}</td>
+            <td class="small">
+              <div>{{ enquiry.phone }}</div>
+              <div class="text-muted">{{ enquiry.buyer.email }}</div>
+            </td>
+            <td>{{ enquiry.machinery.title }}</td>
+            <td class="small">
+              <div class="fw-semibold">{{ enquiry.subject }}</div>
+              <div class="text-muted">{{ enquiry.message|truncatechars:60 }}</div>
+            </td>
+            <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+            <td>
+              {% if enquiry.status == 'responded' %}
+                <span class="badge bg-success">Responded</span>
+              {% elif enquiry.status == 'closed' %}
+                <span class="badge bg-secondary">Closed</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{% url 'seller_enquiry_detail' enquiry.pk %}" class="btn btn-outline-primary btn-sm">
+                View Details
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="7" class="text-center py-5 bg-light">
+              <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+              <h6 class="fw-bold text-secondary mb-1">No Received Enquiries</h6>
+              <p class="small text-muted mb-3">
+                Enquiries from buyers will appear here once buyers contact you about your machinery.
+              </p>
+              <a href="{% url 'seller_dashboard' %}" class="btn btn-umi-navy btn-sm px-3">
+                Return to Dashboard
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav aria-label="Seller enquiries pagination" class="mt-4">
+      <ul class="pagination justify-content-center mb-0">
+        <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+          {% if page_obj.has_previous %}
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+          {% else %}
+            <span class="page-link">Previous</span>
+          {% endif %}
+        </li>
+        {% for num in page_obj.paginator.page_range %}
+          <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+        {% endfor %}
+        <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+          {% if page_obj.has_next %}
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+          {% else %}
+            <span class="page-link">Next</span>
+          {% endif %}
+        </li>
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

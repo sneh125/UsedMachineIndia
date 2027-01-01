@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Information | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="umi-page-header">
+  <div class="container">
+    <span class="umi-section-eyebrow text-warning">For Machine Owners &amp; Dealers</span>
+    <h1 class="fw-bold mb-2">Sell Your Machine, Faster &amp; Safer</h1>
+    <p class="lead mb-0 text-white-50" style="max-width: 680px;">
+      Reach serious manufacturing buyers across India without middleman confusion.
+    </p>
+  </div>
+</section>
+
+<section class="umi-section">
+  <div class="container">
+    <!-- Value Props -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="umi-feature-card">
+          <div class="umi-icon-box"><i class="bi bi-people"></i></div>
+          <h5 class="fw-bold">Direct Factory Buyers</h5>
+          <p class="small text-muted mb-0">Connect directly with plant owners and procurement heads across 28+ industrial belts.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="umi-feature-card">
+          <div class="umi-icon-box"><i class="bi bi-patch-check"></i></div>
+          <h5 class="fw-bold">Verified Listing Trust</h5>
+          <p class="small text-muted mb-0">Admin-reviewed listings and verified seller business profiles build immediate buyer confidence.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="umi-feature-card">
+          <div class="umi-icon-box"><i class="bi bi-currency-rupee"></i></div>
+          <h5 class="fw-bold">Zero Listing Fee</h5>
+          <p class="small text-muted mb-0">Listing is free during launch. No hidden charges or surprise deductions.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist + Timeline -->
+    <div class="row g-4 align-items-start mb-5">
+      <div class="col-lg-6">
+        <div class="umi-spec-box p-4 h-100">
+          <h4 class="fw-bold mb-3">What We Need From You</h4>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><i class="bi bi-check2-circle text-success me-2"></i>Machine make, model number, and manufacturing year</li>
+            <li><i class="bi bi-check2-circle text-success me-2"></i>Accurate working condition and technical specifications</li>
+            <li><i class="bi bi-check2-circle text-success me-2"></i>Clear photos (front, side, control panel, name plate)</li>
+            <li><i class="bi bi-check2-circle text-success me-2"></i>Plant city, state, and realistic asking price (fixed or negotiable)</li>
+            <li><i class="bi bi-check2-circle text-success me-2"></i>Valid business details (optional GSTIN for faster verification)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+          <h4 class="fw-bold mb-3">Onboarding Timeline</h4>
+          <div class="d-grid gap-3 small">
+            <div><span class="umi-mono fw-bold text-warning">DAY 0:</span> Register Seller account and submit machinery details</div>
+            <div><span class="umi-mono fw-bold text-warning">DAY 1:</span> Admin reviews specs, photos, and business profile</div>
+            <div><span class="umi-mono fw-bold text-warning">DAY 2:</span> Approved listing goes live on UsedMachineIndia</div>
+            <div><span class="umi-mono fw-bold text-warning">DAY 3+:</span> Receive and respond to buyer enquiries in Seller Dashboard</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-3">
+      <a href="{% url 'seller_register' %}" class="btn btn-umi-amber btn-lg px-4">
+        Start Selling &rarr;
+      </a>
+      <a href="{% url 'contact' %}" class="btn btn-outline-secondary btn-lg px-4">
+        Talk to Our Team
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

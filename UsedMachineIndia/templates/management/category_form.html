@@ -1,0 +1,45 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}{% if is_edit %}Edit Category{% else %}Add Category{% endif %} | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm" style="max-width: 720px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Taxonomy</span>
+      <h2 class="umi-section-title mb-0">{% if is_edit %}Edit Category{% else %}Add New Category{% endif %}</h2>
+    </div>
+    <a href="{% url 'management_categories' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="{{ form.name.id_for_label }}">Category Name <span class="text-danger">*</span></label>
+      {{ form.name }}
+      {% for err in form.name.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="{{ form.description.id_for_label }}">Description</label>
+      {{ form.description }}
+      {% for err in form.description.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="{{ form.image.id_for_label }}">Image (Optional)</label>
+      {{ form.image }}
+      {% for err in form.image.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+    </div>
+
+    <div class="form-check mb-4">
+      {{ form.is_active }}
+      <label class="form-check-label fw-semibold" for="{{ form.is_active.id_for_label }}">Active Category</label>
+    </div>
+
+    <button type="submit" class="btn btn-umi-amber px-4">
+      {% if is_edit %}Save Changes{% else %}Create Category{% endif %}
+    </button>
+  </form>
+</div>
+{% endblock %}

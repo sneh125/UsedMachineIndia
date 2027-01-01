@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="umi-page-header">
+  <div class="container">
+    <span class="umi-section-eyebrow text-warning">About UsedMachineIndia</span>
+    <h1 class="fw-bold mb-2">Empowering India's Industrial Reuse Ecosystem</h1>
+    <p class="lead mb-0 text-white-50" style="max-width: 680px;">
+      Connecting MSMEs, manufacturing plants, and machinery dealers on one transparent B2B platform.
+    </p>
+  </div>
+</section>
+
+<section class="umi-section">
+  <div class="container">
+    <div class="row g-5 align-items-center mb-5">
+      <div class="col-lg-6">
+        <h2 class="umi-section-title">Why We Built UsedMachineIndia</h2>
+        <p class="text-muted">
+          <strong>UsedMachineIndia</strong> is built to solve a practical challenge in Indian manufacturing: helping workshops and factories acquire reliable pre-owned machinery without opaque broker commissions or fragmented offline searches.
+        </p>
+        <p class="text-muted mb-4">
+          Whether you are upgrading a CNC production line in Pune, expanding a press shop in Ahmedabad, or liquidating surplus plant utilities in Coimbatore, our marketplace brings verified sellers and serious buyers together.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="p-3 bg-white border rounded-3 h-100">
+              <h6 class="fw-bold text-primary mb-1"><i class="bi bi-bullseye me-2 text-warning"></i>Our Mission</h6>
+              <p class="small text-muted mb-0">
+                Make quality industrial machinery accessible and affordable for growing Indian manufacturers.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 bg-white border rounded-3 h-100">
+              <h6 class="fw-bold text-primary mb-1"><i class="bi bi-eye me-2 text-warning"></i>Our Vision</h6>
+              <p class="small text-muted mb-0">
+                Become India's most trusted digital marketplace for pre-owned capital equipment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="bg-white border rounded-4 p-4 shadow-sm">
+          <h5 class="fw-bold mb-3">What We Are / What We Are Not</h5>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm small mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="text-success">What We Are</th>
+                  <th class="text-danger">What We Are Not</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Verified B2B machinery marketplace</td>
+                  <td>Opaque offline commission broker</td>
+                </tr>
+                <tr>
+                  <td>Structured spec &amp; enquiry platform</td>
+                  <td>Unverified classifieds board</td>
+                </tr>
+                <tr>
+                  <td>GST-compliant deal facilitator</td>
+                  <td>Cash-only auction house</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="{% url 'machinery_list' %}" class="btn btn-umi-navy btn-lg me-2">Browse Machinery</a>
+      <a href="{% url 'contact' %}" class="btn btn-umi-amber btn-lg">Contact Our Team</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

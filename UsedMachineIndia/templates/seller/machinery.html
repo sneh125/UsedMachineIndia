@@ -1,0 +1,56 @@
+{% extends 'seller/base_seller.html' %}
+
+{% block title %}My Machinery | UsedMachineIndia{% endblock %}
+
+{% block seller_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Inventory</span>
+      <h2 class="umi-section-title mb-1">My Machinery</h2>
+      <p class="text-muted small mb-0">View and track the approval status of your listed industrial machinery.</p>
+    </div>
+    <a href="{% url 'seller_add_machinery' %}" class="btn btn-umi-amber btn-sm px-3 align-self-start align-self-sm-center">
+      <i class="bi bi-plus-circle me-1"></i>Add Machinery
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Machinery Name</th>
+          <th scope="col">Brand</th>
+          <th scope="col">Price</th>
+          <th scope="col">Listing Status</th>
+          <th scope="col">Date Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for machine in listings %}
+          <tr>
+            <td class="fw-semibold">{{ machine.name }}</td>
+            <td>{{ machine.brand }}</td>
+            <td>&#8377; {{ machine.price }}</td>
+            <td><span class="badge bg-secondary">{{ machine.status }}</span></td>
+            <td>{{ machine.created_at|date:"d M Y" }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center py-5 bg-light">
+              <i class="bi bi-tools fs-1 text-muted d-block mb-2"></i>
+              <h6 class="fw-bold text-secondary mb-1">No Machinery Listed Yet</h6>
+              <p class="small text-muted mb-3">
+                You have not added any machinery listings yet. Machinery CRUD will be enabled in the upcoming Machinery Module.
+              </p>
+              <a href="{% url 'seller_dashboard' %}" class="btn btn-umi-navy btn-sm px-3">
+                Back to Dashboard
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

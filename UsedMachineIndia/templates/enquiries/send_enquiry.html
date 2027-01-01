@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Send Enquiry | {{ machinery.title }} | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="py-4 py-lg-5">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'machinery_list' %}">Machinery</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'machinery_detail' machinery.slug %}">{{ machinery.title }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Send Enquiry</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="bg-white border rounded-4 p-4 shadow-sm">
+          <span class="umi-section-eyebrow">Machinery Summary</span>
+          <h4 class="fw-bold mb-3">{{ machinery.title }}</h4>
+
+          <div class="rounded-3 overflow-hidden mb-3 bg-light" style="height: 210px;">
+            {% if machinery.primary_image %}
+              <img
+                src="{{ machinery.primary_image.image.url }}"
+                alt="{{ machinery.title }}"
+                class="w-100 h-100 object-fit-cover"
+              >
+            {% else %}
+              <img
+                src="{% static 'images/cnc-machine.png' %}"
+                alt="{{ machinery.title }}"
+                class="w-100 h-100 object-fit-cover"
+              >
+            {% endif %}
+          </div>
+
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><strong>Category:</strong> {{ machinery.category.name }}</li>
+            <li><strong>Brand:</strong> {{ machinery.brand }}</li>
+            <li><strong>Price:</strong> &#8377; {{ machinery.price|floatformat:0 }}
+              {% if machinery.negotiable %}<span class="badge bg-success ms-1">Negotiable</span>{% endif %}
+            </li>
+            <li><strong>Location:</strong> {{ machinery.city }}, {{ machinery.state }}</li>
+            <li><strong>Seller:</strong> {{ seller_profile.business_name|default:machinery.seller.username }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+          <span class="umi-section-eyebrow">Direct B2B Enquiry</span>
+          <h2 class="umi-section-title mb-1">Send Enquiry to Seller</h2>
+          <p class="text-muted small mb-4">
+            Submit your enquiry below. The seller will review your message and respond directly in your Buyer Dashboard.
+          </p>
+
+          {% if has_pending_enquiry %}
+            <div class="alert alert-warning">
+              <i class="bi bi-hourglass-split me-2"></i>
+              You already have a <strong>Pending</strong> enquiry for this machine.
+              <a href="{% url 'buyer_enquiries' %}" class="alert-link">View My Enquiries</a>
+            </div>
+          {% endif %}
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger small">
+                {% for error in form.non_field_errors %}
+                  <div>{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label for="{{ form.subject.id_for_label }}" class="form-label fw-semibold">Subject <span class="text-danger">*</span></label>
+              {{ form.subject }}
+              {% for error in form.subject.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-3">
+              <label for="{{ form.phone.id_for_label }}" class="form-label fw-semibold">Contact Phone Number <span class="text-danger">*</span></label>
+              {{ form.phone }}
+              {% for error in form.phone.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-4">
+              <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold">Message <span class="text-danger">*</span></label>
+              {{ form.message }}
+              {% for error in form.message.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-umi-amber px-4" {% if has_pending_enquiry %}disabled{% endif %}>
+                <i class="bi bi-send me-2"></i>Send Enquiry
+              </button>
+              <a href="{% url 'machinery_detail' machinery.slug %}" class="btn btn-outline-secondary px-4">
+                Back to Machinery
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

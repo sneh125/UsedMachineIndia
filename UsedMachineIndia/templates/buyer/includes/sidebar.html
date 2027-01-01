@@ -1,0 +1,70 @@
+<div class="umi-sidebar-card shadow-sm">
+  <div class="umi-sidebar-header d-flex justify-content-between align-items-center">
+    <div>
+      <div class="small text-warning fw-semibold text-uppercase">Buyer Portal</div>
+      <div class="fw-bold">{{ user.get_full_name|default:user.username }}</div>
+    </div>
+    <button
+      class="btn btn-sm btn-outline-light d-lg-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#buyerSidebarMenu"
+      aria-expanded="true"
+      aria-controls="buyerSidebarMenu"
+      aria-label="Toggle buyer menu"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+
+  <div class="collapse d-lg-block show" id="buyerSidebarMenu">
+    <nav class="umi-sidebar-nav" aria-label="Buyer navigation">
+      <a
+        href="{% url 'buyer_dashboard' %}"
+        class="umi-sidebar-link {% if request.resolver_match.url_name == 'buyer_dashboard' %}active{% endif %}"
+      >
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="{% url 'machinery_list' %}" class="umi-sidebar-link">
+        <i class="bi bi-gear-wide-connected"></i>
+        <span>Browse Machinery</span>
+      </a>
+
+      <a
+        href="{% url 'buyer_enquiries' %}"
+        class="umi-sidebar-link {% if request.resolver_match.url_name == 'buyer_enquiries' %}active{% endif %}"
+      >
+        <i class="bi bi-chat-left-text"></i>
+        <span>My Enquiries</span>
+      </a>
+
+      <a
+        href="{% url 'buyer_profile' %}"
+        class="umi-sidebar-link {% if request.resolver_match.url_name == 'buyer_profile' %}active{% endif %}"
+      >
+        <i class="bi bi-person-circle"></i>
+        <span>My Profile</span>
+      </a>
+
+      <a
+        href="{% url 'change_password' %}"
+        class="umi-sidebar-link {% if request.resolver_match.url_name == 'change_password' %}active{% endif %}"
+      >
+        <i class="bi bi-key"></i>
+        <span>Change Password</span>
+      </a>
+
+      <hr class="my-2">
+
+      <form method="post" action="{% url 'logout' %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="umi-sidebar-link text-danger">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+        </button>
+      </form>
+    </nav>
+  </div>
+</div>

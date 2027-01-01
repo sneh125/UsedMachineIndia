@@ -1,0 +1,48 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Edit {{ machinery.title }} | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Admin Edit</span>
+      <h2 class="umi-section-title mb-0">Edit Machinery Listing</h2>
+    </div>
+    <a href="{% url 'management_machinery_detail' machinery.pk %}" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger small">
+        {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="row g-3">
+      {% for field in form %}
+        <div class="{% if field.name == 'description' or field.name == 'specifications' or field.name == 'rejection_reason' or field.name == 'location' %}col-12{% else %}col-md-6{% endif %}">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <div class="form-check mt-3">
+              {{ field }}
+              <label class="form-check-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            </div>
+          {% else %}
+            <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {% for err in field.errors %}
+            <div class="text-danger small mt-1">{{ err }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="col-12 pt-2 d-flex gap-2">
+        <button type="submit" class="btn btn-umi-amber px-4">Save Changes</button>
+        <a href="{% url 'management_machinery_detail' machinery.pk %}" class="btn btn-outline-secondary px-4">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

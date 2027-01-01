@@ -1,0 +1,225 @@
+<!-- Premium Announcement Bar -->
+<div class="umi-topbar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center py-2">
+        <div class="d-flex align-items-center gap-2">
+            <span class="umi-live-dot"></span>
+            <span>India's B2B Industrial Machinery Marketplace</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <a href="{% url 'contact' %}">
+                <i class="bi bi-telephone me-1"></i>
+                +91 98765 43210
+            </a>
+            <span class="opacity-50">|</span>
+            <a href="{% url 'contact' %}">
+                <i class="bi bi-envelope me-1"></i>
+                sales@usedmachineindia.in
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top umi-navbar">
+    <div class="container">
+
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            {% include 'includes/logo.html' with variant='light' size='42' %}
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+            class="navbar-toggler shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#umiMainNavbar"
+            aria-controls="umiMainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="umiMainNavbar">
+
+            <!-- Navigation Links -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                        href="{% url 'home' %}"
+                    >
+                        <i class="bi bi-house-door me-1"></i> Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.resolver_match.url_name == 'machinery_list' or request.resolver_match.url_name == 'machinery_by_category' or request.resolver_match.url_name == 'machinery_categories' %}active{% endif %}"
+                        href="{% url 'machinery_list' %}"
+                    >
+                        <i class="bi bi-grid me-1"></i> Browse Machinery
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.resolver_match.url_name == 'how_it_works' %}active{% endif %}"
+                        href="{% url 'how_it_works' %}"
+                    >
+                        How It Works
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                        href="{% url 'about' %}"
+                    >
+                        About Us
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                        href="{% url 'contact' %}"
+                    >
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Account Actions -->
+            <div class="d-flex align-items-lg-center gap-2 flex-wrap pb-3 pb-lg-0">
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff or user.is_superuser %}
+                        <a href="{% url 'management_dashboard' %}" class="btn btn-umi-navy btn-sm">
+                            <i class="bi bi-speedometer2 me-1"></i>
+                            Admin Dashboard
+                        </a>
+
+                    {% elif user.role == 'seller' %}
+                        <a href="{% url 'seller_dashboard' %}" class="btn btn-umi-navy btn-sm">
+                            <i class="bi bi-speedometer2 me-1"></i>
+                            Seller Dashboard
+                        </a>
+
+                    {% else %}
+                        <a href="{% url 'buyer_dashboard' %}" class="btn btn-umi-navy btn-sm">
+                            <i class="bi bi-speedometer2 me-1"></i>
+                            Buyer Dashboard
+                        </a>
+                    {% endif %}
+
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-umi-amber btn-sm dropdown-toggle"
+                            type="button"
+                            id="accountMenuBtn"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            <i class="bi bi-person-circle me-1"></i>
+                            {{ user.username }}
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountMenuBtn">
+
+                            {% if not user.is_staff and not user.is_superuser and user.role == 'buyer' %}
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'buyer_profile' %}">
+                                        <i class="bi bi-person me-2"></i> My Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'buyer_enquiries' %}">
+                                        <i class="bi bi-chat-left-text me-2"></i> My Enquiries
+                                    </a>
+                                </li>
+
+                            {% elif not user.is_staff and not user.is_superuser and user.role == 'seller' %}
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'seller_profile' %}">
+                                        <i class="bi bi-person me-2"></i> My Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'seller_machinery' %}">
+                                        <i class="bi bi-gear me-2"></i> My Machinery
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'seller_enquiries' %}">
+                                        <i class="bi bi-envelope me-2"></i> Received Enquiries
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'change_password' %}">
+                                    <i class="bi bi-key me-2"></i> Change Password
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <form method="post" action="{% url 'logout' %}" class="m-0">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right me-2"></i>
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="btn btn-umi-login btn-sm">
+                        Login
+                    </a>
+
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-umi-amber btn-sm dropdown-toggle"
+                            type="button"
+                            id="registerMenuBtn"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            <i class="bi bi-person-plus me-1"></i>
+                            Get Started
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="registerMenuBtn">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'buyer_register' %}">
+                                    <i class="bi bi-bag-check me-2"></i>
+                                    Register as Buyer
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'seller_register' %}">
+                                    <i class="bi bi-building me-2"></i>
+                                    Register as Seller
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</nav>

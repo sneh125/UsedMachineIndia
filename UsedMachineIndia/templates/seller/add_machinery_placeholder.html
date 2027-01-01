@@ -1,0 +1,20 @@
+{% extends 'seller/base_seller.html' %}
+
+{% block title %}Add Machinery | UsedMachineIndia{% endblock %}
+
+{% block seller_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm text-center">
+  <div class="umi-icon-box mx-auto mb-3">
+    <i class="bi bi-plus-circle"></i>
+  </div>
+  <span class="umi-section-eyebrow">Upcoming Module</span>
+  <h2 class="umi-section-title mb-2">Add Machinery</h2>
+  <p class="text-muted mx-auto mb-4" style="max-width: 540px;">
+    The machinery listing creation form (specifications, pricing, and image uploads) will be implemented in the Machinery Management phase.
+  </p>
+  <div class="d-flex justify-content-center gap-2 flex-wrap">
+    <a href="{% url 'seller_machinery' %}" class="btn btn-umi-navy px-4">View My Machinery</a>
+    <a href="{% url 'seller_dashboard' %}" class="btn btn-outline-secondary px-4">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

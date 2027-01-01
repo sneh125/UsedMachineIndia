@@ -1,0 +1,180 @@
+{% extends 'buyer/base_buyer.html' %}
+{% load static %}
+
+{% block title %}Buyer Dashboard | UsedMachineIndia{% endblock %}
+
+{% block buyer_content %}
+<!-- Welcome Banner -->
+<div class="bg-white border rounded-4 p-4 mb-4 shadow-sm d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+  <div>
+    <span class="umi-section-eyebrow">Buyer Dashboard</span>
+    <h2 class="umi-section-title mb-1">Welcome, {{ user.get_full_name|default:user.username }}!</h2>
+    <p class="text-muted small mb-0">
+      Track your machinery enquiries, update your contact profile, and explore industrial equipment.
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'machinery_list' %}" class="btn btn-umi-amber btn-sm px-3">
+      <i class="bi bi-search me-1"></i>Browse Machinery
+    </a>
+    <a href="{% url 'buyer_profile' %}" class="btn btn-umi-navy btn-sm px-3">
+      <i class="bi bi-person me-1"></i>Edit Profile
+    </a>
+  </div>
+</div>
+
+<!-- Summary Metric Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="umi-kpi-label mb-1">Total Enquiries</div>
+          <div class="umi-kpi-value">{{ total_enquiries }}</div>
+        </div>
+        <div class="umi-icon-box mb-0">
+          <i class="bi bi-chat-square-text"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-4">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="umi-kpi-label mb-1">Pending Enquiries</div>
+          <div class="umi-kpi-value">{{ pending_enquiries }}</div>
+        </div>
+        <div class="umi-icon-box mb-0">
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-4">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="umi-kpi-label mb-1">Completed Enquiries</div>
+          <div class="umi-kpi-value">{{ completed_enquiries }}</div>
+        </div>
+        <div class="umi-icon-box mb-0">
+          <i class="bi bi-check2-circle"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
+  <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge text-warning me-2"></i>Quick Actions</h5>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'machinery_list' %}" class="btn btn-outline-primary btn-sm">
+      <i class="bi bi-search me-1"></i>Browse Machinery
+    </a>
+    <a href="{% url 'buyer_enquiries' %}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-chat-left-text me-1"></i>My Enquiries
+    </a>
+    <a href="{% url 'buyer_profile' %}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-person-circle me-1"></i>My Profile
+    </a>
+    <a href="{% url 'change_password' %}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-key me-1"></i>Change Password
+    </a>
+  </div>
+</div>
+
+<!-- Latest Enquiries Section -->
+<div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0"><i class="bi bi-envelope-paper text-warning me-2"></i>Latest Enquiries</h5>
+    <a href="{% url 'buyer_enquiries' %}" class="small fw-semibold text-decoration-none">View All</a>
+  </div>
+
+  {% if latest_enquiries %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Machinery</th>
+            <th>Seller</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in latest_enquiries %}
+            <tr>
+              <td>
+                <a href="{% url 'buyer_enquiry_detail' item.pk %}" class="fw-semibold text-decoration-none">
+                  {{ item.machinery.title }}
+                </a>
+              </td>
+              <td>
+                {% if item.seller.seller_profile %}
+                  {{ item.seller.seller_profile.business_name }}
+                {% else %}
+                  {{ item.seller.username }}
+                {% endif %}
+              </td>
+              <td>{{ item.created_at|date:"d M Y" }}</td>
+              <td><span class="badge bg-light text-dark border">{{ item.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="border rounded-3 p-4 text-center bg-light">
+      <i class="bi bi-inbox fs-2 text-muted d-block mb-2"></i>
+      <div class="fw-semibold text-secondary">No enquiries submitted yet</div>
+      <p class="small text-muted mb-3">
+        Your sent machinery enquiries will appear here once enquiry tracking is enabled.
+      </p>
+      <a href="{% url 'machinery_list' %}" class="btn btn-umi-navy btn-sm">Explore Machinery</a>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Recently Viewed Machinery Section -->
+<div class="bg-white border rounded-4 p-4 shadow-sm">
+  <h5 class="fw-bold mb-3"><i class="bi bi-clock-history text-warning me-2"></i>Recently Viewed Machinery</h5>
+  {% if recently_viewed %}
+    <div class="row g-3">
+      {% for machine in recently_viewed %}
+        <div class="col-md-4">
+          <div class="umi-machine-card shadow-sm">
+            <div class="umi-machine-img-wrap" style="height: 140px;">
+              {% if machine.primary_image %}
+                <img src="{{ machine.primary_image.image.url }}" alt="{{ machine.title }}">
+              {% else %}
+                <img src="{% static 'images/cnc-machine.png' %}" alt="{{ machine.title }}">
+              {% endif %}
+              <span class="umi-machine-badge">{{ machine.category.name }}</span>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h6 class="fw-bold mb-1 small">{{ machine.title }}</h6>
+              <div class="small text-muted mb-2">{{ machine.city }}, {{ machine.state }}</div>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-dark small">&#8377; {{ machine.price|floatformat:0 }}</span>
+                <a href="{% url 'machinery_detail' machine.slug %}" class="btn btn-umi-navy btn-sm py-0 px-2">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="border rounded-3 p-4 text-center bg-light">
+      <i class="bi bi-eye-slash fs-2 text-muted d-block mb-2"></i>
+      <div class="fw-semibold text-secondary">No recently viewed machinery</div>
+      <div class="small text-muted">
+        Browse approved machinery listings and your recently viewed machines will appear here.
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

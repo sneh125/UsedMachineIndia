@@ -1,0 +1,139 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Review {{ machinery.title }} | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <span class="umi-section-eyebrow">Listing Moderation</span>
+      <h2 class="umi-section-title mb-1">{{ machinery.title }}</h2>
+      <p class="text-muted small mb-0">
+        Seller: {{ machinery.seller.username }}
+        {% if seller_profile %}({{ seller_profile.business_name }}){% endif %}
+        &bull; Submitted {{ machinery.created_at|date:"d M Y" }}
+      </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      {% if machinery.status != 'approved' %}
+        <form method="post" action="{% url 'management_machinery_approve' machinery.pk %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success btn-sm">
+            <i class="bi bi-check-circle me-1"></i>Approve
+          </button>
+        </form>
+      {% endif %}
+
+      {% if machinery.status != 'rejected' %}
+        <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#rejectModal">
+          <i class="bi bi-x-circle me-1"></i>Reject
+        </button>
+      {% endif %}
+
+      {% if machinery.status != 'sold' %}
+        <form method="post" action="{% url 'management_machinery_mark_sold' machinery.pk %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-info btn-sm">Mark Sold</button>
+        </form>
+      {% endif %}
+
+      <a href="{% url 'management_machinery_edit' machinery.pk %}" class="btn btn-outline-secondary btn-sm">Edit</a>
+
+      <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">
+        Delete
+      </button>
+
+      <a href="{% url 'management_machinery_list' %}" class="btn btn-outline-dark btn-sm">Back</a>
+    </div>
+  </div>
+
+  {% if machinery.status == 'rejected' and machinery.rejection_reason %}
+    <div class="alert alert-danger small mb-4">
+      <strong>Rejection Reason:</strong> {{ machinery.rejection_reason }}
+    </div>
+  {% endif %}
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <h6 class="fw-bold mb-2">Specifications &amp; Details</h6>
+      <table class="table table-bordered table-sm small mb-3">
+        <tbody>
+          <tr><th class="bg-light w-25">Status</th><td>{{ machinery.get_status_display }}</td><th class="bg-light w-25">Category</th><td>{{ machinery.category.name }}</td></tr>
+          <tr><th class="bg-light">Brand</th><td>{{ machinery.brand }}</td><th class="bg-light">Model</th><td>{{ machinery.model_number|default:'—' }}</td></tr>
+          <tr><th class="bg-light">Year</th><td>{{ machinery.manufacturing_year }}</td><th class="bg-light">Condition</th><td>{{ machinery.get_condition_display }}</td></tr>
+          <tr><th class="bg-light">Price</th><td>&#8377; {{ machinery.price|floatformat:0 }} {% if machinery.negotiable %}(Negotiable){% endif %}</td><th class="bg-light">Location</th><td>{{ machinery.location }}, {{ machinery.city }}, {{ machinery.state }}</td></tr>
+        </tbody>
+      </table>
+
+      <h6 class="fw-bold mb-1">Description</h6>
+      <p class="small text-muted mb-3" style="white-space: pre-line;">{{ machinery.description }}</p>
+
+      {% if machinery.specifications %}
+        <h6 class="fw-bold mb-1">Technical Specifications</h6>
+        <div class="p-3 bg-light border rounded-3 small" style="white-space: pre-line;">{{ machinery.specifications }}</div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-5">
+      <h6 class="fw-bold mb-2">Uploaded Images ({{ images|length }})</h6>
+      {% if images %}
+        <div class="row g-2">
+          {% for img in images %}
+            <div class="col-6">
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:machinery.title }}" class="w-100 rounded-3 border object-fit-cover" style="height: 130px;">
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small text-muted">No images uploaded for this listing.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <form method="post" action="{% url 'management_machinery_reject' machinery.pk %}">
+        {% csrf_token %}
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title">Reject Machinery Listing</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label for="rejectionReasonInput" class="form-label fw-semibold small">Rejection Reason (Optional)</label>
+          <textarea name="rejection_reason" id="rejectionReasonInput" rows="3" class="form-control" placeholder="Explain why this listing was rejected...">{{ machinery.rejection_reason }}</textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-danger btn-sm">Confirm Rejection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Delete Machinery</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to permanently delete <strong>{{ machinery.title }}</strong>?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <form method="post" action="{% url 'management_machinery_delete' machinery.pk %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger btn-sm">Yes, Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

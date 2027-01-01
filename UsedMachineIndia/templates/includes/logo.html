@@ -1,0 +1,41 @@
+<span class="d-inline-flex align-items-center gap-2">
+  <svg width="{{ size|default:'36' }}" height="{{ size|default:'36' }}" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <polygon
+      points="20,2 36,11 36,29 20,38 4,29 4,11"
+      fill="#142B45"
+      stroke="#F28C28"
+      stroke-width="1.8"
+    />
+    <polygon
+      points="20,6.5 31.8,13.2 31.8,26.8 20,33.5 8.2,26.8 8.2,13.2"
+      fill="none"
+      stroke="rgba(255,255,255,0.16)"
+      stroke-width="1"
+    />
+    <path
+      d="M12.5 14V21.5C12.5 24.5 14.8 26.5 17.8 26.5H19"
+      stroke="#FFFFFF"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M21 26.5V14L24.5 20.5L28 14V26.5"
+      stroke="#F28C28"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="17.8" cy="15.2" r="1.6" fill="#F28C28"/>
+  </svg>
+  <span class="d-flex flex-column lh-1">
+    <span class="fw-bold fs-5 {% if variant == 'dark' %}text-white{% else %}text-dark{% endif %}">
+      UsedMachine<span class="umi-brand-accent">India</span>
+    </span>
+    <span
+      class="umi-mono {% if variant == 'dark' %}text-white-50{% else %}text-muted{% endif %}"
+      style="font-size: 8.5px; letter-spacing: 1.4px;"
+    >
+      {{ subtitle|default:"INDUSTRIAL EXCHANGE" }}
+    </span>
+  </span>
+</span>

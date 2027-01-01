@@ -1,0 +1,159 @@
+{% extends 'seller/base_seller.html' %}
+
+{% block title %}Seller Profile | UsedMachineIndia{% endblock %}
+
+{% block seller_content %}
+<div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      {% if seller_profile.business_logo %}
+        <img
+          src="{{ seller_profile.business_logo.url }}"
+          alt="{{ seller_profile.business_name }}"
+          class="rounded-3 border object-fit-cover"
+          style="width: 64px; height: 64px;"
+        >
+      {% else %}
+        <div class="umi-icon-box mb-0 flex-shrink-0">
+          <i class="bi bi-building"></i>
+        </div>
+      {% endif %}
+      <div>
+        <span class="umi-section-eyebrow">Seller Account</span>
+        <h2 class="umi-section-title mb-1">My Business Profile</h2>
+        <p class="text-muted small mb-0">Manage your personal contact information and business details.</p>
+      </div>
+    </div>
+    <span class="badge bg-warning text-dark align-self-start align-self-sm-center px-3 py-2">
+      Role: {{ user.get_role_display }}
+    </span>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    {% if user_form.non_field_errors or profile_form.non_field_errors %}
+      <div class="alert alert-danger small">
+        {% for error in user_form.non_field_errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+        {% for error in profile_form.non_field_errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <h6 class="fw-bold text-uppercase text-secondary small mb-3">Personal &amp; Account Details</h6>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label for="{{ user_form.first_name.id_for_label }}" class="form-label fw-semibold">First Name <span class="text-danger">*</span></label>
+        {{ user_form.first_name }}
+        {% for error in user_form.first_name.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ user_form.last_name.id_for_label }}" class="form-label fw-semibold">Last Name <span class="text-danger">*</span></label>
+        {{ user_form.last_name }}
+        {% for error in user_form.last_name.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ user_form.username.id_for_label }}" class="form-label fw-semibold">Username</label>
+        {{ user_form.username }}
+        {% if user_form.username.help_text %}
+          <div class="form-text small">{{ user_form.username.help_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ user_form.phone_number.id_for_label }}" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+        {{ user_form.phone_number }}
+        {% for error in user_form.phone_number.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ user_form.email.id_for_label }}" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+        {{ user_form.email }}
+        {% for error in user_form.email.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <h6 class="fw-bold text-uppercase text-secondary small mb-3">Business Information</h6>
+    <div class="row g-3">
+      <div class="col-md-7">
+        <label for="{{ profile_form.business_name.id_for_label }}" class="form-label fw-semibold">Business Name <span class="text-danger">*</span></label>
+        {{ profile_form.business_name }}
+        {% for error in profile_form.business_name.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-5">
+        <label for="{{ profile_form.gst_number.id_for_label }}" class="form-label fw-semibold">GST Number <span class="text-muted fw-normal">(Optional)</span></label>
+        {{ profile_form.gst_number }}
+        {% for error in profile_form.gst_number.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ profile_form.business_address.id_for_label }}" class="form-label fw-semibold">Business Address <span class="text-danger">*</span></label>
+        {{ profile_form.business_address }}
+        {% for error in profile_form.business_address.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ profile_form.city.id_for_label }}" class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+        {{ profile_form.city }}
+        {% for error in profile_form.city.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ profile_form.state.id_for_label }}" class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+        {{ profile_form.state }}
+        {% for error in profile_form.state.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ profile_form.business_description.id_for_label }}" class="form-label fw-semibold">Business Description</label>
+        {{ profile_form.business_description }}
+        {% for error in profile_form.business_description.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ profile_form.business_logo.id_for_label }}" class="form-label fw-semibold">Business Logo</label>
+        {{ profile_form.business_logo }}
+        <div class="form-text small">Allowed formats: JPG, JPEG, PNG, WEBP (max 2 MB).</div>
+        {% for error in profile_form.business_logo.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12 pt-2 d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-umi-amber px-4">
+          <i class="bi bi-check-circle me-2"></i>Save Profile
+        </button>
+        <a href="{% url 'seller_dashboard' %}" class="btn btn-outline-secondary px-4">
+          Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

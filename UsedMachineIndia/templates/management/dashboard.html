@@ -1,0 +1,249 @@
+{% extends 'management/base_admin.html' %}
+
+{% block title %}Admin Dashboard | UsedMachineIndia{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white border rounded-4 p-4 mb-4 shadow-sm d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+  <div>
+    <span class="umi-section-eyebrow">Platform Overview</span>
+    <h2 class="umi-section-title mb-1">Admin Management Dashboard</h2>
+    <p class="text-muted small mb-0">Live marketplace metrics, listing moderation, and user management.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'management_machinery_list' %}?status=pending" class="btn btn-umi-amber btn-sm px-3">
+      <i class="bi bi-hourglass-split me-1"></i>Review Pending ({{ pending_machinery }})
+    </a>
+    <a href="{% url 'management_category_add' %}" class="btn btn-umi-navy btn-sm px-3">
+      <i class="bi bi-plus-circle me-1"></i>Add Category
+    </a>
+  </div>
+</div>
+
+<!-- 10 Real KPI Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Total Buyers</div>
+      <div class="umi-kpi-value">{{ total_buyers }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Total Sellers</div>
+      <div class="umi-kpi-value">{{ total_sellers }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Total Machinery</div>
+      <div class="umi-kpi-value">{{ total_machinery }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Pending Machinery</div>
+      <div class="umi-kpi-value text-warning">{{ pending_machinery }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Approved Machinery</div>
+      <div class="umi-kpi-value text-success">{{ approved_machinery }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Rejected Machinery</div>
+      <div class="umi-kpi-value text-danger">{{ rejected_machinery }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Sold Machinery</div>
+      <div class="umi-kpi-value text-info">{{ sold_machinery }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Total Enquiries</div>
+      <div class="umi-kpi-value">{{ total_enquiries }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Pending Enquiries</div>
+      <div class="umi-kpi-value text-warning">{{ pending_enquiries }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <div class="umi-kpi-card shadow-sm">
+      <div class="umi-kpi-label mb-1">Responded Enquiries</div>
+      <div class="umi-kpi-value text-success">{{ responded_enquiries }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Recent Machinery Listings -->
+  <div class="col-lg-6">
+    <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Recent Machinery Listings</h5>
+        <a href="{% url 'management_machinery_list' %}" class="small fw-semibold text-decoration-none">View All</a>
+      </div>
+      {% if recent_machinery %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Title</th>
+                <th>Seller</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in recent_machinery %}
+                <tr>
+                  <td>
+                    <a href="{% url 'management_machinery_detail' m.pk %}" class="fw-semibold text-decoration-none">{{ m.title }}</a>
+                  </td>
+                  <td class="small">{{ m.seller.username }}</td>
+                  <td><span class="badge bg-light text-dark border">{{ m.get_status_display }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">No machinery listings yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Latest Enquiries -->
+  <div class="col-lg-6">
+    <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Latest Enquiries</h5>
+        <a href="{% url 'management_enquiries' %}" class="small fw-semibold text-decoration-none">View All</a>
+      </div>
+      {% if latest_enquiries %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Subject</th>
+                <th>Buyer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for enq in latest_enquiries %}
+                <tr>
+                  <td>
+                    <a href="{% url 'management_enquiry_detail' enq.pk %}" class="fw-semibold text-decoration-none">{{ enq.subject }}</a>
+                  </td>
+                  <td class="small">{{ enq.buyer.username }}</td>
+                  <td><span class="badge bg-light text-dark border">{{ enq.get_status_display }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">No enquiries yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recently Registered Buyers -->
+  <div class="col-lg-6">
+    <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Recently Registered Buyers</h5>
+        <a href="{% url 'management_buyers' %}" class="small fw-semibold text-decoration-none">View All</a>
+      </div>
+      {% if recent_buyers %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for b in recent_buyers %}
+                <tr>
+                  <td>
+                    <a href="{% url 'management_buyer_detail' b.pk %}" class="fw-semibold text-decoration-none">
+                      {{ b.get_full_name|default:b.username }}
+                    </a>
+                  </td>
+                  <td class="small">{{ b.email }}</td>
+                  <td>
+                    {% if b.is_active %}
+                      <span class="badge bg-success">Active</span>
+                    {% else %}
+                      <span class="badge bg-danger">Inactive</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">No buyers registered yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Recently Registered Sellers -->
+  <div class="col-lg-6">
+    <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Recently Registered Sellers</h5>
+        <a href="{% url 'management_sellers' %}" class="small fw-semibold text-decoration-none">View All</a>
+      </div>
+      {% if recent_sellers %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Business</th>
+                <th>Email</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in recent_sellers %}
+                <tr>
+                  <td>
+                    <a href="{% url 'management_seller_detail' s.pk %}" class="fw-semibold text-decoration-none">
+                      {% if s.seller_profile %}{{ s.seller_profile.business_name }}{% else %}{{ s.username }}{% endif %}
+                    </a>
+                  </td>
+                  <td class="small">{{ s.email }}</td>
+                  <td>
+                    {% if s.is_active %}
+                      <span class="badge bg-success">Active</span>
+                    {% else %}
+                      <span class="badge bg-danger">Inactive</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">No sellers registered yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

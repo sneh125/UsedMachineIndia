@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Machinery Categories | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="umi-page-header">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <span class="umi-section-eyebrow text-warning">Equipment Sectors</span>
+      <h1 class="fw-bold mb-1">Machinery Categories</h1>
+      <p class="mb-0 text-white-50">Browse verified pre-owned industrial equipment by category.</p>
+    </div>
+    <a href="{% url 'machinery_list' %}" class="btn btn-umi-amber">
+      <i class="bi bi-search me-1"></i>View All Machinery
+    </a>
+  </div>
+</section>
+
+<section class="umi-section">
+  <div class="container">
+    {% if categories %}
+      <div class="row g-4">
+        {% for category in categories %}
+          <div class="col-sm-6 col-lg-4">
+            <a href="{% url 'machinery_by_category' category.slug %}" class="umi-category-tile h-100">
+              <div class="umi-category-art" style="height: 170px;">
+                {% if category.image %}
+                  <img
+                    src="{{ category.image.url }}"
+                    alt="{{ category.name }}"
+                    loading="lazy"
+                  >
+                {% else %}
+                  <i class="bi bi-gear-wide-connected"></i>
+                {% endif %}
+                <span class="umi-category-arrow"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+
+              <div class="umi-category-info flex-grow-1 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <h3 class="mb-0">{{ category.name }}</h3>
+                  <span class="badge bg-light text-dark border">{{ category.approved_count }} Listed</span>
+                </div>
+                <span class="small text-muted mb-2">
+                  {{ category.description|default:'Explore pre-owned industrial machinery in this category.' }}
+                </span>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-white border rounded-4 p-5 text-center shadow-sm">
+        <i class="bi bi-grid fs-1 text-muted d-block mb-3"></i>
+        <h4 class="fw-bold text-secondary mb-2">No Categories Available</h4>
+        <p class="text-muted mb-0">Machinery categories will appear here once added by administrators.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ machinery.title }} | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="py-4 py-lg-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'machinery_list' %}">Machinery</a></li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'machinery_by_category' machinery.category.slug %}">{{ machinery.category.name }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{ machinery.title }}</li>
+      </ol>
+    </nav>
+
+    {% if machinery.status != 'approved' %}
+      <div class="alert alert-warning d-flex align-items-start gap-2 mb-4">
+        <i class="bi bi-info-circle-fill mt-1"></i>
+        <div>
+          <div>
+            <strong>Listing Status: {{ machinery.get_status_display }}.</strong>
+            This listing is only visible to you (or staff) and will appear publicly once approved.
+          </div>
+          {% if machinery.status == 'rejected' and machinery.rejection_reason %}
+            <div class="small mt-1 text-danger">
+              <strong>Rejection Reason:</strong> {{ machinery.rejection_reason }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="row g-4">
+      <!-- Left: Images Gallery & Details -->
+      <div class="col-lg-8">
+        <div class="bg-white border rounded-4 p-3 p-md-4 shadow-sm mb-4">
+          {% if images %}
+            <div id="machineryImageCarousel" class="carousel slide" data-bs-ride="false">
+              <div class="carousel-inner rounded-3 overflow-hidden bg-light" style="max-height: 440px;">
+                {% for img in images %}
+                  <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img
+                      src="{{ img.image.url }}"
+                      class="d-block w-100 object-fit-cover"
+                      style="height: 420px;"
+                      alt="{{ img.alt_text|default:machinery.title }}"
+                    >
+                  </div>
+                {% endfor %}
+              </div>
+              {% if images|length > 1 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#machineryImageCarousel" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#machineryImageCarousel" data-bs-slide="next">
+                  <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+              {% endif %}
+            </div>
+
+            {% if images|length > 1 %}
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                {% for img in images %}
+                  <button
+                    type="button"
+                    class="btn p-0 border rounded-2 overflow-hidden umi-thumb-btn {% if forloop.first %}active{% endif %}"
+                    data-bs-target="#machineryImageCarousel"
+                    data-bs-slide-to="{{ forloop.counter0 }}"
+                    aria-label="Slide {{ forloop.counter }}"
+                  >
+                    <img
+                      src="{{ img.image.url }}"
+                      alt="{{ img.alt_text|default:machinery.title }}"
+                      class="object-fit-cover"
+                      style="width: 72px; height: 56px;"
+                    >
+                  </button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="rounded-3 overflow-hidden bg-light">
+              <img
+                src="{% static 'images/cnc-machine.png' %}"
+                alt="{{ machinery.title }}"
+                class="w-100 object-fit-cover"
+                style="height: 380px;"
+              >
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Description & Specifications -->
+        <div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+          <h4 class="fw-bold mb-3">Machinery Overview</h4>
+          <p class="text-muted mb-4" style="white-space: pre-line;">{{ machinery.description }}</p>
+
+          <h5 class="fw-bold mb-3">Key Details</h5>
+          <div class="table-responsive mb-4">
+            <table class="table table-bordered align-middle mb-0">
+              <tbody>
+                <tr>
+                  <th class="bg-light w-25">Category</th>
+                  <td>{{ machinery.category.name }}</td>
+                  <th class="bg-light w-25">Brand</th>
+                  <td>{{ machinery.brand }}</td>
+                </tr>
+                <tr>
+                  <th class="bg-light">Model Number</th>
+                  <td>{{ machinery.model_number|default:'—' }}</td>
+                  <th class="bg-light">Manufacturing Year</th>
+                  <td>{{ machinery.manufacturing_year }}</td>
+                </tr>
+                <tr>
+                  <th class="bg-light">Condition</th>
+                  <td>{{ machinery.get_condition_display }}</td>
+                  <th class="bg-light">Location</th>
+                  <td>{{ machinery.location }}, {{ machinery.city }}, {{ machinery.state }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {% if machinery.specifications %}
+            <h5 class="fw-bold mb-2">Technical Specifications</h5>
+            <div class="bg-light border rounded-3 p-3 small text-dark" style="white-space: pre-line;">{{ machinery.specifications }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Right: Price, Enquiry CTA & Seller Business Info -->
+      <div class="col-lg-4">
+        <div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+          <span class="badge bg-primary-subtle text-primary mb-2">{{ machinery.category.name }}</span>
+          <h2 class="fw-bold mb-2">{{ machinery.title }}</h2>
+          <div class="d-flex align-items-baseline gap-2 mb-3">
+            <span class="fs-2 fw-bold text-dark">&#8377; {{ machinery.price|floatformat:0 }}</span>
+            {% if machinery.negotiable %}
+              <span class="badge bg-success">Negotiable</span>
+            {% else %}
+              <span class="badge bg-secondary">Fixed Price</span>
+            {% endif %}
+          </div>
+
+          <div class="small text-muted mb-4">
+            <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+            {{ machinery.city }}, {{ machinery.state }}
+          </div>
+
+          {% if machinery.status == 'approved' %}
+            {% if user.is_authenticated %}
+              {% if not user.is_staff and not user.is_superuser and user.role == 'buyer' %}
+                <a href="{% url 'send_enquiry' machinery.slug %}" class="btn btn-umi-amber btn-lg w-100">
+                  <i class="bi bi-envelope-paper me-2"></i>Contact Seller / Send Enquiry
+                </a>
+              {% else %}
+                <div class="alert alert-info small mb-0">
+                  <i class="bi bi-info-circle me-1"></i>Only registered Buyer accounts can send machinery enquiries.
+                </div>
+              {% endif %}
+            {% else %}
+              <a href="{% url 'login' %}?next={% url 'send_enquiry' machinery.slug %}" class="btn btn-umi-amber btn-lg w-100">
+                <i class="bi bi-envelope-paper me-2"></i>Contact Seller / Send Enquiry
+              </a>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        <!-- Public Seller Business Card (no private email/phone exposed) -->
+        <div class="bg-white border rounded-4 p-4 shadow-sm">
+          <h5 class="fw-bold mb-3">Seller Business Information</h5>
+          <div class="d-flex align-items-center gap-3 mb-3">
+            {% if seller_profile and seller_profile.business_logo %}
+              <img
+                src="{{ seller_profile.business_logo.url }}"
+                alt="{{ seller_profile.business_name }}"
+                class="rounded-3 border object-fit-cover"
+                style="width: 56px; height: 56px;"
+              >
+            {% else %}
+              <div class="umi-icon-box mb-0 flex-shrink-0">
+                <i class="bi bi-building"></i>
+              </div>
+            {% endif %}
+            <div>
+              <div class="fw-bold">
+                {{ seller_profile.business_name|default:machinery.seller.username }}
+              </div>
+              <div class="small text-muted">
+                {% if seller_profile and seller_profile.city %}
+                  {{ seller_profile.city }}, {{ seller_profile.state }}
+                {% else %}
+                  {{ machinery.city }}, {{ machinery.state }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          {% if seller_profile and seller_profile.business_description %}
+            <p class="small text-muted mb-0">{{ seller_profile.business_description }}</p>
+          {% else %}
+            <p class="small text-muted mb-0">Verified industrial machinery seller on UsedMachineIndia.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if similar_machines %}
+      <div class="mt-5 pt-4 border-top">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold mb-0">Similar Machinery in {{ machinery.category.name }}</h4>
+          <a href="{% url 'machinery_by_category' machinery.category.slug %}" class="small fw-semibold text-decoration-none">
+            View All &rarr;
+          </a>
+        </div>
+        <div class="row g-4">
+          {% for item in similar_machines %}
+            <div class="col-md-4">
+              <div class="umi-machine-card shadow-sm">
+                <div class="umi-machine-img-wrap">
+                  {% if item.primary_image %}
+                    <img src="{{ item.primary_image.image.url }}" alt="{{ item.title }}">
+                  {% else %}
+                    <img src="{% static 'images/cnc-machine.png' %}" alt="{{ item.title }}">
+                  {% endif %}
+                  <span class="umi-machine-badge">{{ item.category.name }}</span>
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1">
+                  <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                  <div class="umi-spec-list mb-2">
+                    <div><i class="bi bi-geo-alt me-1"></i>{{ item.city }}, {{ item.state }}</div>
+                  </div>
+                  <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                    <span class="umi-machine-price">&#8377; {{ item.price|floatformat:0 }}</span>
+                    <a href="{% url 'machinery_detail' item.slug %}" class="btn btn-umi-navy btn-sm">View Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

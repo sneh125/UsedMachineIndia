@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}How It Works | UsedMachineIndia{% endblock %}
+
+{% block content %}
+<section class="umi-page-header">
+  <div class="container">
+    <span class="umi-section-eyebrow text-warning">Marketplace Process</span>
+    <h1 class="fw-bold mb-2">How UsedMachineIndia Works</h1>
+    <p class="lead mb-0 text-white-50" style="max-width: 680px;">
+      A transparent, step-by-step workflow for factory buyers and industrial machinery sellers.
+    </p>
+  </div>
+</section>
+
+<section class="umi-section">
+  <div class="container">
+    <!-- Tabs -->
+    <ul class="nav nav-pills mb-4 gap-2" id="howItWorksTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-semibold" id="buyers-tab" data-bs-toggle="pill" data-bs-target="#buyersPane" type="button" role="tab">
+          For Buyers
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="sellers-tab" data-bs-toggle="pill" data-bs-target="#sellersPane" type="button" role="tab">
+          For Sellers
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="howItWorksTabContent">
+      <!-- For Buyers -->
+      <div class="tab-pane fade show active" id="buyersPane" role="tabpanel">
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 01</div>
+              <h5 class="fw-bold">Search &amp; Shortlist</h5>
+              <p class="small text-muted mb-0">Filter approved machines by category, city, state, condition, and budget.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 02</div>
+              <h5 class="fw-bold">Send Direct Enquiry</h5>
+              <p class="small text-muted mb-0">Submit your enquiry from the machine detail page with your contact phone and requirement.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 03</div>
+              <h5 class="fw-bold">Video / On-Site Inspection</h5>
+              <p class="small text-muted mb-0">Coordinate a live running trial at the seller's plant and verify serial plate &amp; accuracy.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 04</div>
+              <h5 class="fw-bold">GST Documentation</h5>
+              <p class="small text-muted mb-0">Finalize pricing, GST invoice, and payment terms directly with the verified seller.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 05</div>
+              <h5 class="fw-bold">Rigging &amp; Delivery</h5>
+              <p class="small text-muted mb-0">Arrange crane loading, flat-bed transport, and installation at your workshop.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- For Sellers -->
+      <div class="tab-pane fade" id="sellersPane" role="tabpanel">
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 01</div>
+              <h5 class="fw-bold">Register Seller Account</h5>
+              <p class="small text-muted mb-0">Create your seller profile with business name, GIDC/MIDC address, and optional GSTIN.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 02</div>
+              <h5 class="fw-bold">Submit Machine &amp; Photos</h5>
+              <p class="small text-muted mb-0">Add make, model, manufacturing year, specs, price, and up to 10 clear photos.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 03</div>
+              <h5 class="fw-bold">Admin Verification</h5>
+              <p class="small text-muted mb-0">Our moderation team reviews listing details before approving it to go live.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 04</div>
+              <h5 class="fw-bold">Respond to Enquiries</h5>
+              <p class="small text-muted mb-0">Receive buyer enquiries in your Seller Dashboard and reply with inspection slots.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="umi-timeline-step">
+              <div class="umi-mono small text-warning fw-bold mb-1">STEP 05</div>
+              <h5 class="fw-bold">Close &amp; Mark Sold</h5>
+              <p class="small text-muted mb-0">Complete the sale with GST paperwork and update your inventory status.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 d-flex flex-wrap gap-2">
+      <a href="{% url 'machinery_list' %}" class="btn btn-umi-navy px-4">Browse Machinery</a>
+      <a href="{% url 'seller_info' %}" class="btn btn-umi-amber px-4">Seller Information</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
